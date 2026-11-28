@@ -1,73 +1,70 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { capitalize } from '../lib/readings.js'
+  import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+  import { capitalize } from '../lib/readings.js';
 
-const props = defineProps({
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  modelValue: {
-    type: String,
-    default: '',
-  },
-})
+  const props = defineProps({
+    items: {
+      type: Array,
+      default: () => [],
+    },
+    modelValue: {
+      type: String,
+      default: '',
+    },
+  });
 
-const emit = defineEmits(['update:modelValue'])
+  const emit = defineEmits(['update:modelValue']);
 
-const open = ref(false)
-const rootEl = ref(null)
+  const open = ref(false);
+  const rootEl = ref(null);
 
-const active = computed(
-  () => props.items.find((item) => item.key === props.modelValue) ?? props.items[0],
-)
+  const active = computed(
+    () => props.items.find((item) => item.key === props.modelValue) ?? props.items[0]
+  );
 
-const label = computed(() => {
-  const item = active.value
-  if (!item) return 'Choose a reading'
-  return `${capitalize(item.service)} · ${item.label}`
-})
+  const label = computed(() => {
+    const item = active.value;
+    if (!item) return 'Choose a reading';
+    return `${capitalize(item.service)} · ${item.label}`;
+  });
 
-const citation = computed(() => {
-  const item = active.value
-  if (!item) return ''
-  return item.displayCitation || item.citation || ''
-})
+  const citation = computed(() => {
+    const item = active.value;
+    if (!item) return '';
+    return item.displayCitation || item.citation || '';
+  });
 
-function toggle() {
-  open.value = !open.value
-}
+  function toggle() {
+    open.value = !open.value;
+  }
 
-function select(item) {
-  emit('update:modelValue', item.key)
-  open.value = false
-}
+  function select(item) {
+    emit('update:modelValue', item.key);
+    open.value = false;
+  }
 
-function onDocPointer(event) {
-  if (!open.value || !rootEl.value) return
-  if (!rootEl.value.contains(event.target)) open.value = false
-}
+  function onDocPointer(event) {
+    if (!open.value || !rootEl.value) return;
+    if (!rootEl.value.contains(event.target)) open.value = false;
+  }
 
-function onKeydown(event) {
-  if (event.key === 'Escape') open.value = false
-}
+  function onKeydown(event) {
+    if (event.key === 'Escape') open.value = false;
+  }
 
-onMounted(() => {
-  document.addEventListener('pointerdown', onDocPointer)
-  document.addEventListener('keydown', onKeydown)
-})
+  onMounted(() => {
+    document.addEventListener('pointerdown', onDocPointer);
+    document.addEventListener('keydown', onKeydown);
+  });
 
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onDocPointer)
-  document.removeEventListener('keydown', onKeydown)
-})
+  onBeforeUnmount(() => {
+    document.removeEventListener('pointerdown', onDocPointer);
+    document.removeEventListener('keydown', onKeydown);
+  });
 </script>
 
 <template>
-  <div
-    ref="rootEl"
-    class="reading-dd relative z-50 min-w-[16rem] max-w-[22rem]"
-  >
+  <div ref="rootEl" class="reading-dd relative z-50 min-w-[16rem] max-w-[22rem]">
     <span class="eyebrow">Other readings</span>
     <button
       type="button"
@@ -78,10 +75,7 @@ onBeforeUnmount(() => {
     >
       <span class="min-w-0 flex-1 text-start">
         <span class="block truncate text-sm font-semibold text-fg">{{ label }}</span>
-        <span
-          v-if="citation"
-          class="mt-0.5 block truncate text-xs text-fg-subtle"
-        >
+        <span v-if="citation" class="mt-0.5 block truncate text-xs text-fg-subtle">
           {{ citation }}
         </span>
       </span>
@@ -101,12 +95,7 @@ onBeforeUnmount(() => {
       </svg>
     </button>
 
-    <ul
-      v-show="open"
-      class="reading-dd-menu"
-      role="listbox"
-      :aria-activedescendant="active?.key"
-    >
+    <ul v-show="open" class="reading-dd-menu" role="listbox" :aria-activedescendant="active?.key">
       <li
         v-for="item in items"
         :id="item.key"

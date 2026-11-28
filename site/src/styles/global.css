@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '../../../tokens/theme.css';
+
+@theme {
+  --font-display: var(--font-display);
+  --font-reading: var(--font-reading);
+
+  --color-burgundy-50: var(--color-burgundy-50);
+  --color-burgundy-100: var(--color-burgundy-100);
+  --color-burgundy-200: var(--color-burgundy-200);
+  --color-burgundy-300: var(--color-burgundy-300);
+  --color-burgundy-400: var(--color-burgundy-400);
+  --color-burgundy-500: var(--color-burgundy-500);
+  --color-burgundy-600: var(--color-burgundy-600);
+  --color-burgundy-700: var(--color-burgundy-700);
+  --color-burgundy-800: var(--color-burgundy-800);
+  --color-burgundy-900: var(--color-burgundy-900);
+  --color-gold: var(--color-gold-DEFAULT);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-hover: var(--color-hover);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-parchment: var(--color-parchment);
+  --color-parchment-deep: var(--color-parchment-deep);
+  --color-fg: var(--color-fg);
+  --color-fg-muted: var(--color-fg-muted);
+  --color-fg-subtle: var(--color-fg-subtle);
+  --color-fg-faint: var(--color-fg-faint);
+}

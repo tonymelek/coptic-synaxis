@@ -1,0 +1,9 @@
+dist/
+node_modules/
+*.lock
+*.log
+.DS_Store
+pages/
+scripts/
+app.html
+vite.config.js

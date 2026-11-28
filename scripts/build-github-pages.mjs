@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url))
 const distDir = path.join(rootDir, 'dist')
+const siteDistDir = path.join(rootDir, 'site/dist')
 
 const FEEDBACK_API = 'https://coptic-psalmody.web.app/api/submitFeedback'
 
@@ -17,11 +18,34 @@ console.log('Building for GitHub Pages')
 console.log(`  pages base: ${pagesBase}`)
 console.log(`  app base:   ${deployBase}`)
 
-execSync('npm run build', {
+execSync('pnpm --dir site run build', {
+  cwd: rootDir,
+  env: { ...process.env, DEPLOY_BASE: pagesBase },
+  stdio: 'inherit',
+})
+
+execSync('pnpm run build', {
   cwd: rootDir,
   env: { ...process.env, DEPLOY_BASE: deployBase },
   stdio: 'inherit',
 })
+
+function copyMarketingIntoDist() {
+  if (!fs.existsSync(siteDistDir)) {
+    throw new Error('site/dist missing — Astro build did not run')
+  }
+  for (const entry of fs.readdirSync(siteDistDir, { withFileTypes: true })) {
+    const src = path.join(siteDistDir, entry.name)
+    const dest = path.join(distDir, entry.name)
+    if (entry.isDirectory()) {
+      fs.cpSync(src, dest, { recursive: true, force: true })
+    } else {
+      fs.copyFileSync(src, dest)
+    }
+  }
+}
+
+copyMarketingIntoDist()
 
 const repoSegment = pagesBase === '/' ? null : pagesBase.replace(/^\/|\/$/g, '')
 const TEXT_EXTENSIONS = new Set(['.html', '.css', '.js', '.xml'])
@@ -53,9 +77,10 @@ function prefixRootPaths(content) {
 
 function shouldRewrite(filePath) {
   const rel = path.relative(distDir, filePath)
-  if (rel.startsWith(`assets${path.sep}`) || rel.includes(`${path.sep}assets${path.sep}`)) {
+  if (rel.startsWith(`app${path.sep}assets${path.sep}`) || rel.startsWith(`assets${path.sep}`)) {
     return false
   }
+  if (rel.startsWith(`_astro${path.sep}`)) return false
 
   const base = path.basename(filePath)
   if (TEXT_FILENAMES.has(base)) return true
@@ -80,14 +105,7 @@ walkDist(distDir)
 const appDistDir = path.join(distDir, 'app')
 fs.mkdirSync(appDistDir, { recursive: true })
 
-/** SPA resolves branding and favicons via import.meta.env.BASE_URL (/…/app/). */
-const APP_PUBLIC_PATHS = [
-  'images',
-  'icons',
-  'favicon.ico',
-  'favicon-16.png',
-  'favicon-32.png',
-]
+const APP_PUBLIC_PATHS = ['images', 'icons', 'favicon.ico', 'favicon-16.png', 'favicon-32.png']
 
 for (const name of APP_PUBLIC_PATHS) {
   const source = path.join(distDir, name)

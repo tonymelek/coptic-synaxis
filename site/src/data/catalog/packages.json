@@ -1,0 +1,20 @@
+[
+  {
+    "id": "coptic-readings",
+    "tab": "readings",
+    "name": "coptic-readings",
+    "install": "npm install coptic-readings",
+    "description": "Give a date → feast, tune, Coptic calendar fields, and katamaros refs (vespers, matins, liturgy).",
+    "readmeUrl": "https://www.npmjs.com/package/coptic-readings",
+    "snippet": "import { CopticReadings } from 'coptic-readings';\n\nconst day = new CopticReadings(new Date(2026, 3, 12));\nconsole.log(day.feast);\nconsole.log(day.readingReference.ref?.liturgy);"
+  },
+  {
+    "id": "bible-citation-text",
+    "tab": "citation",
+    "name": "bible-citation-text",
+    "install": "npm install bible-citation-text",
+    "description": "Give a citation string → English and Arabic verse text. Pass refs from coptic-readings straight in.",
+    "readmeUrl": "https://www.npmjs.com/package/bible-citation-text",
+    "snippet": "import { getBibleText } from 'bible-citation-text';\n\nconst text = await getBibleText('John 20:1-18', {\n  langs: ['en', 'ar'],\n});\nconsole.log(text.en);"
+  }
+]

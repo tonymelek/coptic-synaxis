@@ -1,34 +1,33 @@
 @import 'tailwindcss';
+@import '../tokens/theme.css';
 
 @theme {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-reading: 'Source Serif 4', Georgia, serif;
-  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+  --font-display: var(--font-display);
+  --font-reading: var(--font-reading);
+  --font-arabic: var(--font-arabic);
 
-  --color-burgundy-50: #fdf2f4;
-  --color-burgundy-100: #fbe5e9;
-  --color-burgundy-200: #f0d0d6;
-  --color-burgundy-300: #e0b8c0;
-  --color-burgundy-400: #c9909a;
-  --color-burgundy-600: #8a3a44;
-  --color-burgundy-700: #722f37;
-  --color-burgundy-800: #5a242a;
-  --color-burgundy-900: #4a1521;
-  /* Brighter gold for small UI text on dark (~WCAG AA) */
-  --color-gold: #e2c04a;
-  --color-gold-hover: #f0d56a;
-  --color-gold-soft: #e2c04a33;
-  /* Hover accent — warm cream, distinct from gold “current/active” */
-  --color-hover: #f3e6d4;
-  --color-ink: #1f0a10;
-  --color-ink-muted: #4a2430;
-  --color-parchment: #faf6f1;
-  --color-parchment-deep: #f3ebe3;
-  /* Explicit foreground steps on dark shell */
-  --color-fg: #fdf2f4;
-  --color-fg-muted: #e8d0d5;
-  --color-fg-subtle: #d4b4bb;
-  --color-fg-faint: #c09aa3;
+  --color-burgundy-50: var(--color-burgundy-50);
+  --color-burgundy-100: var(--color-burgundy-100);
+  --color-burgundy-200: var(--color-burgundy-200);
+  --color-burgundy-300: var(--color-burgundy-300);
+  --color-burgundy-400: var(--color-burgundy-400);
+  --color-burgundy-500: var(--color-burgundy-500);
+  --color-burgundy-600: var(--color-burgundy-600);
+  --color-burgundy-700: var(--color-burgundy-700);
+  --color-burgundy-800: var(--color-burgundy-800);
+  --color-burgundy-900: var(--color-burgundy-900);
+  --color-gold: var(--color-gold-DEFAULT);
+  --color-gold-hover: var(--color-gold-hover);
+  --color-gold-soft: var(--color-gold-soft);
+  --color-hover: var(--color-hover);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-parchment: var(--color-parchment);
+  --color-parchment-deep: var(--color-parchment-deep);
+  --color-fg: var(--color-fg);
+  --color-fg-muted: var(--color-fg-muted);
+  --color-fg-subtle: var(--color-fg-subtle);
+  --color-fg-faint: var(--color-fg-faint);
 }
 
 @layer base {
@@ -211,7 +210,6 @@
     @apply w-full border-0 border-b border-fg/35 bg-transparent px-0 py-3 font-reading text-lg text-fg outline-none transition placeholder:text-fg-faint focus:border-gold;
   }
 
-  /* Date picker: light calendar control on dark shell (WCAG contrast). */
   .field-input--date {
     color-scheme: dark;
     padding-inline-end: 0.25rem;
@@ -312,7 +310,6 @@
     @apply bg-fg;
   }
 
-  /* Past stays readable (~AA) but visually quieter than upcoming */
   .feast-item.status-past {
     @apply text-fg-subtle;
   }
@@ -329,7 +326,6 @@
     @apply text-fg hover:text-hover;
   }
 
-  /* Nested under "Past celebrations": indented, no second spine */
   .feast-item-nested {
     @apply ps-6;
   }

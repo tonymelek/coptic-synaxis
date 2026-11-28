@@ -1,0 +1,30 @@
+{
+  "siteName": "Coptic Synaxis",
+  "tagline": "Seasons, readings & scripture",
+  "description": "Coptic Synaxis: liturgical seasons and feast calendar, plus open npm packages for Coptic readings and Bible citation text.",
+  "themeColor": "#722F37",
+  "logo": "/images/logo-gold.png",
+  "nav": [
+    { "href": "/", "label": "Home" },
+    { "href": "/packages", "label": "Packages" },
+    { "href": "/about", "label": "About" },
+    { "href": "/story", "label": "History behind" },
+    { "href": "/contact", "label": "Contact" },
+    { "href": "/support", "label": "Support" },
+    { "href": "/app/", "label": "Open app" }
+  ],
+  "footer": {
+    "brand": "Coptic Synaxis",
+    "brandDescription": "Seasons, feast calendar, and scripture for the Coptic Orthodox year.",
+    "nav": [
+      { "href": "/", "label": "Home" },
+      { "href": "/packages", "label": "Packages" },
+      { "href": "/about", "label": "About" },
+      { "href": "/story", "label": "History behind" },
+      { "href": "/contact", "label": "Contact" },
+      { "href": "/support", "label": "Support" },
+      { "href": "/app/", "label": "App" }
+    ],
+    "copy": "Open packages on npm · Built for the Coptic community"
+  }
+}

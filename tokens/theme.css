@@ -1,0 +1,27 @@
+:root {
+  --color-burgundy-50: #fdf2f4;
+  --color-burgundy-100: #fbe5e9;
+  --color-burgundy-200: #f0d0d6;
+  --color-burgundy-300: #e0b8c0;
+  --color-burgundy-400: #c9909a;
+  --color-burgundy-500: #b07582;
+  --color-burgundy-600: #8a3a44;
+  --color-burgundy-700: #722f37;
+  --color-burgundy-800: #5a242a;
+  --color-burgundy-900: #4a1521;
+  --color-gold-DEFAULT: #e2c04a;
+  --color-gold-hover: #f0d56a;
+  --color-gold-soft: #e2c04a33;
+  --color-hover: #f3e6d4;
+  --color-ink: #1f0a10;
+  --color-ink-muted: #4a2430;
+  --color-parchment: #faf6f1;
+  --color-parchment-deep: #f3ebe3;
+  --color-fg: #fdf2f4;
+  --color-fg-muted: #e8d0d5;
+  --color-fg-subtle: #d4b4bb;
+  --color-fg-faint: #c09aa3;
+  --font-display: Fraunces, Georgia, serif;
+  --font-reading: Source Serif 4, Georgia, serif;
+  --font-arabic: Amiri, Traditional Arabic, serif;
+}

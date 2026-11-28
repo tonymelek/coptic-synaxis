@@ -1,32 +1,29 @@
 <script setup>
-import { ref, watch } from 'vue'
-import { RouterLink, RouterView, useRoute } from 'vue-router'
+  import { ref, watch } from 'vue';
+  import { RouterLink, RouterView, useRoute } from 'vue-router';
 
-const route = useRoute()
-const menuOpen = ref(false)
-const logoSrc = `${import.meta.env.BASE_URL}images/logo-gold.png`
+  const route = useRoute();
+  const menuOpen = ref(false);
+  const logoSrc = `${import.meta.env.BASE_URL}images/logo-gold.png`;
 
-watch(
-  () => route.fullPath,
-  () => {
-    menuOpen.value = false
-  },
-)
+  watch(
+    () => route.fullPath,
+    () => {
+      menuOpen.value = false;
+    }
+  );
 
-function toggleMenu() {
-  menuOpen.value = !menuOpen.value
-}
+  function toggleMenu() {
+    menuOpen.value = !menuOpen.value;
+  }
 
-function closeMenu() {
-  menuOpen.value = false
-}
+  function closeMenu() {
+    menuOpen.value = false;
+  }
 </script>
 
 <template>
-  <div
-    class="page-shell"
-    :class="{ 'page-shell--wide': route.name === 'playground' }"
-  >
+  <div class="page-shell" :class="{ 'page-shell--wide': route.name === 'playground' }">
     <header class="app-header mb-10 border-b border-fg/20 pb-5 sm:mb-14 sm:pb-6">
       <div class="flex items-end justify-between gap-4">
         <RouterLink
@@ -43,35 +40,19 @@ function closeMenu() {
             decoding="async"
           />
           <span class="min-w-0">
-            <p class="font-display text-[1.75rem] font-semibold leading-none tracking-tight text-gold transition duration-300 group-hover:text-hover sm:text-4xl">
+            <p
+              class="font-display text-[1.75rem] font-semibold leading-none tracking-tight text-gold transition duration-300 group-hover:text-hover sm:text-4xl"
+            >
               Coptic Synaxis
             </p>
-            <p class="mt-2 text-sm text-fg-muted">
-              Seasons, readings &amp; scripture
-            </p>
+            <p class="mt-2 text-sm text-fg-muted">Seasons, readings &amp; scripture</p>
           </span>
         </RouterLink>
 
-        <nav
-          class="hidden items-center gap-x-5 pb-1 md:flex"
-          aria-label="Primary"
-        >
-          <a
-            href="/"
-            class="nav-link"
-          >
-            Home
-          </a>
-          <RouterLink
-            to="/"
-            class="nav-link"
-          >
-            Today
-          </RouterLink>
-          <RouterLink
-            to="/bible"
-            class="nav-link inline-flex items-center gap-2"
-          >
+        <nav class="hidden items-center gap-x-5 pb-1 md:flex" aria-label="Primary">
+          <a href="/" class="nav-link"> Home </a>
+          <RouterLink to="/" class="nav-link"> Today </RouterLink>
+          <RouterLink to="/bible" class="nav-link inline-flex items-center gap-2">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -145,34 +126,13 @@ function closeMenu() {
         :class="{ 'is-open': menuOpen }"
         aria-label="Primary mobile"
       >
-        <a
-          href="/"
-          class="app-mobile-link"
-          @click="closeMenu"
-        >
-          Home
-        </a>
-        <RouterLink
-          to="/"
-          class="app-mobile-link"
-          @click="closeMenu"
-        >
-          Today
-        </RouterLink>
-        <RouterLink
-          to="/bible"
-          class="app-mobile-link"
-          @click="closeMenu"
-        >
-          Read Bible
-        </RouterLink>
+        <a href="/" class="app-mobile-link" @click="closeMenu"> Home </a>
+        <RouterLink to="/" class="app-mobile-link" @click="closeMenu"> Today </RouterLink>
+        <RouterLink to="/bible" class="app-mobile-link" @click="closeMenu"> Read Bible </RouterLink>
       </nav>
     </header>
 
-    <main
-      :key="route.fullPath"
-      class="flex flex-1 flex-col"
-    >
+    <main :key="route.fullPath" class="flex flex-1 flex-col">
       <RouterView />
     </main>
   </div>

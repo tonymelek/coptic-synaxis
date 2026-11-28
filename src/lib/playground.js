@@ -1,5 +1,5 @@
-import { CopticReadings } from 'coptic-readings'
-import { getBibleText } from 'bible-citation-text'
+import { CopticReadings } from 'coptic-readings';
+import { getBibleText } from 'bible-citation-text';
 
 export const DEMOS = [
   {
@@ -17,12 +17,12 @@ export const DEMOS = [
     label: 'Together',
     blurb: 'Day gospel from readings → verse text.',
   },
-]
+];
 
 export const FORMATS = [
   { id: 'mjs', label: '.mjs', ext: 'mjs' },
   { id: 'cjs', label: '.cjs', ext: 'cjs' },
-]
+];
 
 const SNIPPETS = {
   readings: {
@@ -91,18 +91,18 @@ async function main() {
 
 main();`,
   },
-}
+};
 
 export function getSnippet(demoId, formatId) {
-  return SNIPPETS[demoId]?.[formatId] ?? SNIPPETS.readings.mjs
+  return SNIPPETS[demoId]?.[formatId] ?? SNIPPETS.readings.mjs;
 }
 
 function formatValue(value) {
-  if (typeof value === 'string') return value
+  if (typeof value === 'string') return value;
   try {
-    return JSON.stringify(value, null, 2)
+    return JSON.stringify(value, null, 2);
   } catch {
-    return String(value)
+    return String(value);
   }
 }
 
@@ -111,52 +111,52 @@ export function prepareSource(source) {
   let body = source
     .replace(/^\s*import\s+.+?\s+from\s+['"][^'"]+['"]\s*;?\s*$/gm, '')
     .replace(/^\s*const\s+\{[^}]+\}\s*=\s*require\(['"][^'"]+['"]\)\s*;?\s*$/gm, '')
-    .trim()
+    .trim();
 
   const mainWrapped = body.match(
-    /^async\s+function\s+main\s*\(\s*\)\s*\{([\s\S]*)\}\s*(?:main\s*\(\s*\)\s*;?\s*)?$/,
-  )
-  if (mainWrapped) body = mainWrapped[1].trim()
+    /^async\s+function\s+main\s*\(\s*\)\s*\{([\s\S]*)\}\s*(?:main\s*\(\s*\)\s*;?\s*)?$/
+  );
+  if (mainWrapped) body = mainWrapped[1].trim();
 
-  return body
+  return body;
 }
 
 export async function runPlayground(source) {
-  const lines = []
+  const lines = [];
   const fakeConsole = {
     log(...args) {
-      lines.push(args.map(formatValue).join(' '))
+      lines.push(args.map(formatValue).join(' '));
     },
     info(...args) {
-      lines.push(args.map(formatValue).join(' '))
+      lines.push(args.map(formatValue).join(' '));
     },
     warn(...args) {
-      lines.push(`[warn] ${args.map(formatValue).join(' ')}`)
+      lines.push(`[warn] ${args.map(formatValue).join(' ')}`);
     },
     error(...args) {
-      lines.push(`[error] ${args.map(formatValue).join(' ')}`)
+      lines.push(`[error] ${args.map(formatValue).join(' ')}`);
     },
-  }
+  };
 
-  const body = prepareSource(source)
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
+  const body = prepareSource(source);
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
   try {
     const fn = new AsyncFunction(
       'CopticReadings',
       'getBibleText',
       'console',
-      `"use strict";\n${body}`,
-    )
-    await fn(CopticReadings, getBibleText, fakeConsole)
+      `"use strict";\n${body}`
+    );
+    await fn(CopticReadings, getBibleText, fakeConsole);
     return {
       ok: true,
       output: lines.length ? lines.join('\n\n') : '(no console output)',
-    }
+    };
   } catch (err) {
     return {
       ok: false,
       output: err?.stack || err?.message || String(err),
-    }
+    };
   }
 }

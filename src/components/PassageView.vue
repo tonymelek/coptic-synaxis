@@ -1,30 +1,26 @@
 <script setup>
-import { computed } from 'vue'
+  import { computed } from 'vue';
 
-const props = defineProps({
-  passage: {
-    type: Object,
-    required: true,
-  },
-  showVerseNumbers: {
-    type: Boolean,
-    default: false,
-  },
-})
+  const props = defineProps({
+    passage: {
+      type: Object,
+      required: true,
+    },
+    showVerseNumbers: {
+      type: Boolean,
+      default: false,
+    },
+  });
 
-const isRtl = computed(() => props.passage.dir === 'rtl')
+  const isRtl = computed(() => props.passage.dir === 'rtl');
 
-const hasVerses = computed(
-  () => Array.isArray(props.passage.verses) && props.passage.verses.length > 0,
-)
+  const hasVerses = computed(
+    () => Array.isArray(props.passage.verses) && props.passage.verses.length > 0
+  );
 </script>
 
 <template>
-  <article
-    class="min-w-0"
-    :dir="passage.dir"
-    :lang="passage.lang"
-  >
+  <article class="min-w-0" :dir="passage.dir" :lang="passage.lang">
     <header class="mb-8">
       <p
         class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-burgundy-700"
@@ -46,14 +42,10 @@ const hasVerses = computed(
       :class="isRtl ? 'font-arabic text-[1.4rem] leading-[2.1] sm:text-[1.5rem]' : ''"
     >
       <template v-if="showVerseNumbers && hasVerses">
-        <span
-          v-for="(verse, index) in passage.verses"
-          :key="`${verse.num}-${index}`"
-          class="verse"
-        >
+        <span v-for="(verse, index) in passage.verses" :key="`${verse.num}-${index}`" class="verse">
           <sup
             class="me-1 inline-block translate-y-[-0.15em] text-[0.7em] font-semibold text-burgundy-700 select-none"
-          >{{ verse.num }}</sup>{{ verse.text }}{{ ' ' }}
+            >{{ verse.num }}</sup>{{ verse.text }}{{ ' ' }}
         </span>
       </template>
       <template v-else>

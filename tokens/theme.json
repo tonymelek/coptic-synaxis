@@ -1,0 +1,35 @@
+{
+  "colors": {
+    "burgundy": {
+      "50": "#fdf2f4",
+      "100": "#fbe5e9",
+      "200": "#f0d0d6",
+      "300": "#e0b8c0",
+      "400": "#c9909a",
+      "500": "#b07582",
+      "600": "#8a3a44",
+      "700": "#722f37",
+      "800": "#5a242a",
+      "900": "#4a1521"
+    },
+    "gold": {
+      "DEFAULT": "#e2c04a",
+      "hover": "#f0d56a",
+      "soft": "#e2c04a33"
+    },
+    "hover": "#f3e6d4",
+    "ink": "#1f0a10",
+    "ink-muted": "#4a2430",
+    "parchment": "#faf6f1",
+    "parchment-deep": "#f3ebe3",
+    "fg": "#fdf2f4",
+    "fg-muted": "#e8d0d5",
+    "fg-subtle": "#d4b4bb",
+    "fg-faint": "#c09aa3"
+  },
+  "fontFamily": {
+    "display": ["Fraunces", "Georgia", "serif"],
+    "reading": ["Source Serif 4", "Georgia", "serif"],
+    "arabic": ["Amiri", "Traditional Arabic", "serif"]
+  }
+}

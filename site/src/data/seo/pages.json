@@ -1,0 +1,56 @@
+{
+  "home": {
+    "title": "Coptic Synaxis — Seasons, readings & scripture",
+    "description": "Coptic Synaxis: liturgical seasons and feast calendar, plus open npm packages for Coptic readings and Bible citation text.",
+    "headings": [
+      { "tag": "h1", "text": "Seasons, readings & scripture", "class": "font-display text-4xl sm:text-5xl font-semibold tracking-tight mb-6" },
+      { "tag": "p", "text": "Browse the feast calendar, open the day's katamaros references, and read bilingual Bible text — powered by open npm packages you can use in your own apps.", "class": "text-lg sm:text-xl text-slate-200 font-light max-w-2xl mx-auto leading-relaxed" }
+    ],
+    "buttons": [
+      { "href": "/app/", "label": "Open Coptic Synaxis", "class": "inline-flex items-center bg-gold text-burgundy-900 font-display font-semibold px-7 py-3.5 no-underline hover:bg-gold-hover transition", "primary": true },
+      { "href": "/app/playground", "label": "Open playground", "class": "inline-flex items-center border border-gold/50 text-gold font-semibold px-7 py-3.5 no-underline hover:border-gold hover:text-hover transition" },
+      { "href": "/packages", "label": "Explore packages", "class": "inline-flex items-center border border-white/25 text-white/90 font-semibold px-7 py-3.5 no-underline hover:border-gold hover:text-gold transition" }
+    ],
+    "packages": [
+      {
+        "id": "coptic-readings",
+        "title": "coptic-readings",
+        "npmLabel": "npm",
+        "description": "Given a date, get katamaros reading references for that liturgical day — vespers, matins, liturgy — plus feast, tune, and Coptic calendar context.",
+        "anchor": "#coptic-readings"
+      },
+      {
+        "id": "bible-citation-text",
+        "title": "bible-citation-text",
+        "npmLabel": "npm",
+        "description": "Turn citation strings like John 20:1-18 into English and Arabic verse text from public chapter assets.",
+        "anchor": "#bible-citation-text"
+      }
+    ],
+    "betterTogether": {
+      "title": "Better together",
+      "description": "Use coptic-readings for the day's refs, then bible-citation-text to resolve Psalms, Gospels, and the rest into readable text.",
+      "link": { "href": "/app/playground", "label": "Open playground →" }
+    }
+  },
+  "about": {
+    "title": "About — Coptic Synaxis",
+    "description": "About Coptic Synaxis — a liturgical seasons app and open packages for Coptic readings and Bible citations."
+  },
+  "story": {
+    "title": "History behind — Coptic Synaxis",
+    "description": "The history behind Coptic Synaxis — how open packages for liturgical readings and Bible citations came to be."
+  },
+  "contact": {
+    "title": "Contact — Coptic Synaxis",
+    "description": "Report bugs or send feedback about Coptic Synaxis, coptic-readings, and bible-citation-text."
+  },
+  "support": {
+    "title": "Support — Coptic Synaxis",
+    "description": "Support Coptic Synaxis — help keep liturgical reading packages and the Synaxis app free and ad-free."
+  },
+  "packages": {
+    "title": "Packages — Coptic Synaxis",
+    "description": "Install coptic-readings and bible-citation-text — open npm packages for Coptic liturgical readings and Bible citation text."
+  }
+}

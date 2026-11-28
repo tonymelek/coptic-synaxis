@@ -1,0 +1,99 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import pages from '../data/seo/pages.json';
+
+const page = pages.story;
+---
+
+<MainLayout title={page.title} description={page.description} maxWidth="2xl">
+  <div>
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-700 mb-4">
+      Coptic Synaxis
+    </p>
+    <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-burgundy-900 leading-tight">
+      History behind
+    </h1>
+    <p class="mt-5 text-xl text-slate-600 font-display italic leading-snug">
+      A calendar you can trust in code — and readings you can open without fighting the books.
+    </p>
+
+    <article class="mt-12 space-y-7 text-slate-800 text-[1.0625rem] leading-[1.75]">
+      <p>
+        I write software, and I live with the Coptic Orthodox year the way many of us in the diaspora do:
+        Sundays, fasts, feasts, and the quiet question that comes with them —
+        <em>what do we read today?</em>
+        I am not a liturgical scholar and not clergy. I just wanted that answer without juggling
+        three books, a spreadsheet of dates, and a half-remembered rule about Lent.
+      </p>
+
+      <p>
+        The year is not a flat list of days. Annual, Great Lent, and Holy Fifty each bring their own
+        katamaros. Vespers, matins, and liturgy each carry their own refs. Psalms are a special trap:
+        the church book often shows Coptic numbering, while the English and Arabic texts most apps fetch
+        use Hebrew numbering. Get that wrong and the passage looks empty for no obvious reason.
+      </p>
+
+      <p class="font-display text-xl sm:text-2xl text-burgundy-900 leading-snug border-s-2 border-gold ps-5 py-1">
+        One date. One set of refs. One path from citation to bilingual text —
+        reusable outside this site.
+      </p>
+
+      <p>
+        That is why the hard work is not locked inside the Synaxis screens. It lives in two open packages.
+        <a href="/packages#coptic-readings" class="text-burgundy-700 font-semibold underline-offset-2 hover:underline">coptic-readings</a>
+        takes a date and returns feast, tune, Coptic calendar fields, and the day's reading references,
+        picking the right seasonal book for you.
+        <a href="/packages#bible-citation-text" class="text-burgundy-700 font-semibold underline-offset-2 hover:underline">bible-citation-text</a>
+        takes a citation string — including those refs — and resolves English and Arabic verse text.
+        For Psalms, lookup uses the asset numbering; the Coptic form is kept only so the UI can show
+        what the book says.
+      </p>
+
+      <p>
+        The app you see here is the thin layer on top: a year of seasons and feasts, today's list,
+        a bilingual viewer. If the interface changes tomorrow, the libraries should still answer the
+        same two questions for anyone else building for the community. You can
+        <a href="/app/playground" class="text-burgundy-700 font-semibold underline-offset-2 hover:underline">open the playground</a>
+        without installing anything.
+      </p>
+
+      <p>
+        What I hope for is simple. Less time reconstructing the calendar; more time with the readings —
+        in prayer, study, or a parish tool of your own. If a feast is off, a citation is wrong, or a
+        Psalm does not line up,
+        <a href="/contact" class="text-burgundy-700 font-semibold underline-offset-2 hover:underline">tell me</a>.
+        Corrections make the shared data better for everyone.
+      </p>
+    </article>
+
+    <p class="mt-14 pt-8 border-t border-slate-200 text-sm text-slate-600 mb-6">
+      Keep exploring from the menu above — or jump here:
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a
+        href="/app/"
+        class="inline-flex items-center bg-gold text-burgundy-900 font-display font-semibold px-5 py-2.5 no-underline hover:bg-gold-hover transition text-sm"
+      >
+        Open app
+      </a>
+      <a
+        href="/packages"
+        class="inline-flex items-center border border-burgundy-700 text-burgundy-900 font-semibold px-5 py-2.5 no-underline hover:bg-burgundy-50 transition text-sm"
+      >
+        Packages
+      </a>
+      <a
+        href="/app/playground"
+        class="inline-flex items-center border border-burgundy-700 text-burgundy-900 font-semibold px-5 py-2.5 no-underline hover:bg-burgundy-50 transition text-sm"
+      >
+        Open playground
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center border border-burgundy-700 text-burgundy-900 font-semibold px-5 py-2.5 no-underline hover:bg-burgundy-50 transition text-sm"
+      >
+        Contact
+      </a>
+    </div>
+  </div>
+</MainLayout>

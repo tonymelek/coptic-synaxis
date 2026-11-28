@@ -1,8 +1,8 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import LandingPage from './views/LandingPage.vue'
-import BibleLookupPage from './views/BibleLookupPage.vue'
-import ViewerPage from './views/ViewerPage.vue'
-import PlaygroundPage from './views/PlaygroundPage.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import LandingPage from './views/LandingPage.vue';
+import BibleLookupPage from './views/BibleLookupPage.vue';
+import ViewerPage from './views/ViewerPage.vue';
+import PlaygroundPage from './views/PlaygroundPage.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,8 +14,8 @@ const router = createRouter({
     { path: '/try', redirect: { name: 'playground' } },
   ],
   scrollBehavior() {
-    return { top: 0 }
+    return { top: 0 };
   },
-})
+});
 
-export default router
+export default router;

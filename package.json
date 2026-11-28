@@ -4,11 +4,17 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Coptic Synaxis — liturgical seasons, katamaros readings, and bilingual scripture for the Coptic Orthodox year.",
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "build:pages": "node scripts/build-github-pages.mjs",
-    "preview": "vite preview"
+    "build:tokens": "node scripts/build-tokens.js",
+    "build:marketing": "pnpm --dir site run build",
+    "serve": "pnpm build:pages && vite preview",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "bible-citation-text": "^1.0.0",
@@ -19,6 +25,10 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.2",
     "@vitejs/plugin-vue": "^6.0.7",
+    "eslint": "^9.10.0",
+    "eslint-plugin-vue": "^9.28.0",
+    "prettier": "^3.3.3",
+    "@vue/eslint-config-prettier": "^10.0.0",
     "tailwindcss": "^4.3.2",
     "vite": "^8.1.1"
   }

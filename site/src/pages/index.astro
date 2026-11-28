@@ -1,0 +1,71 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import pages from '../data/seo/pages.json';
+
+const page = pages.home;
+---
+
+<MainLayout title={page.title} description={page.description}>
+  <section class="hero-gradient py-20 px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-sm uppercase tracking-[0.2em] text-gold mb-4 font-semibold">
+        Coptic Orthodox liturgical year
+      </p>
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight mb-6">
+        Seasons, readings & <span class="text-gold">scripture</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-200 font-light max-w-2xl mx-auto leading-relaxed">
+        Browse the feast calendar, open the day's katamaros references, and read bilingual Bible text —
+        powered by open npm packages you can use in your own apps.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        {page.buttons.map((btn) => (
+          <a href={btn.href} class={btn.class}>
+            {btn.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto my-16 px-4 sm:px-6 lg:px-8 flex-1 w-full">
+    <div class="text-center mb-12">
+      <h2 class="font-display text-3xl font-semibold tracking-tight text-burgundy-900 sm:text-4xl">
+        Open packages
+      </h2>
+      <p class="mt-2 text-slate-700 max-w-2xl mx-auto">
+        The same libraries behind the app — npm, yarn, pnpm, or bun. ESM, CommonJS, and TypeScript types.
+      </p>
+      <div class="w-12 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {page.packages.map((pkg) => (
+        <a
+          href={`/packages${pkg.anchor}`}
+          class="bg-white p-8 rounded-xl shadow-sm border border-slate-200 border-t-4 border-t-burgundy-700 hover:shadow-md hover:border-burgundy-700 transition duration-200 group no-underline"
+        >
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-burgundy-700 mb-2">npm</p>
+          <h3 class="font-display text-xl font-semibold text-slate-900 mb-3 group-hover:text-burgundy-700">
+            {pkg.title}
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            {pkg.description}
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-16 bg-burgundy-50 border-l-4 border-burgundy-700 p-6 sm:p-8 rounded-r-xl">
+      <h3 class="font-display text-xl font-semibold text-burgundy-900 mb-2">
+        {page.betterTogether.title}
+      </h3>
+      <p class="text-slate-700 leading-relaxed mb-4">
+        {page.betterTogether.description}
+      </p>
+      <a href={page.betterTogether.link.href} class="text-sm font-semibold text-burgundy-700 no-underline hover:underline">
+        {page.betterTogether.link.label}
+      </a>
+    </div>
+  </section>
+</MainLayout>

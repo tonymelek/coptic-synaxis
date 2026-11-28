@@ -1,0 +1,70 @@
+---
+import site from '../data/seo/site.json';
+
+const activePath = Astro.url.pathname;
+
+function isActive(href: string) {
+  if (href === '/app/') return false;
+  if (href === '/') return activePath === '/' || activePath.endsWith('/index.html');
+  return (
+    activePath === href ||
+    activePath === `${href}.html` ||
+    activePath.startsWith(`${href}/`)
+  );
+}
+
+const navItems = site.nav.map((item) => ({ ...item, active: isActive(item.href) }));
+---
+
+<header class="bg-burgundy-900 border-b-4 border-gold sticky top-0 z-50">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative">
+    <div class="flex items-center space-x-8">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 font-display text-xl sm:text-2xl font-semibold tracking-tight text-gold hover:text-hover transition no-underline">
+        <img src={site.logo} alt="" class="h-9 w-9 sm:h-10 sm:w-10 shrink-0" width="40" height="40" decoding="async" />
+        <span>{site.siteName}</span>
+      </a>
+
+      <div class="nav-desktop hidden lg:flex items-center space-x-5 text-sm font-medium">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class={`text-sm font-medium transition ${item.active ? 'text-gold' : 'text-white/90 hover:text-gold'}`}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-label="Toggle navigation menu"
+      class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-white/80 hover:text-gold hover:bg-burgundy-800 transition"
+    >
+      <svg id="hamburger-icon" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="close-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div
+      id="mobile-menu"
+      class="hidden absolute top-16 left-0 w-full bg-burgundy-800 border-b border-gold/30 flex-col px-4 py-4 space-y-3 font-medium lg:hidden z-40"
+    >
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class={`px-3 py-2 rounded-md text-sm transition ${item.active ? 'text-gold' : 'text-white hover:text-gold'}`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile-menu behaviour is bundled once in src/scripts/marketing.ts. -->

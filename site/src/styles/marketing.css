@@ -1,0 +1,203 @@
+/*
+ * Coptic Synaxis — marketing theme.
+ * Ported from the legacy public/static_style.css so the Astro build
+ * produces a single bundled stylesheet instead of Tailwind CDN + overrides.
+ */
+
+@layer components {
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 90% 55% at 50% -15%, #722f37 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 100% 20%, #d4af3722 0%, transparent 50%),
+      linear-gradient(135deg, #3d121c 0%, #1a0a0e 100%);
+    color: #fff;
+  }
+
+  .hero-gradient .text-slate-200 {
+    color: #e8d0d5;
+  }
+
+  .site-footer {
+    background-color: var(--color-burgundy-900);
+    border-top: 4px solid var(--color-gold);
+    color: #fff;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .site-footer .footer-brand {
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .site-footer .footer-muted {
+    color: var(--color-fg-muted);
+    font-size: 0.9375rem;
+  }
+
+  .site-footer .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 2rem;
+  }
+
+  .site-footer .footer-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .site-footer .footer-nav a:hover {
+    color: var(--color-gold);
+  }
+
+  .site-footer .footer-copy {
+    color: var(--color-fg-faint);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  .code-block {
+    background: #2a0e14;
+    color: var(--color-burgundy-50);
+    border: 1px solid rgba(253, 242, 244, 0.15);
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .install-box {
+    background: #2a0e14;
+    border: 1px solid rgba(253, 242, 244, 0.15);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .pm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .pm-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--color-fg-faint);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+
+  .pm-tab:hover {
+    color: var(--color-hover);
+  }
+
+  .pm-tab.is-active {
+    color: var(--color-gold);
+    background: rgba(212, 175, 55, 0.15);
+  }
+
+  .install-cmd {
+    margin: 0;
+    color: var(--color-burgundy-50);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .copy-btn {
+    appearance: none;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: transparent;
+    color: var(--color-fg-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  .copy-btn:hover {
+    color: var(--color-gold);
+    border-color: rgba(212, 175, 55, 0.45);
+  }
+
+  .pkg-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background: #f1e4e7;
+    border-radius: 0.5rem;
+  }
+
+  .pkg-switch-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--color-burgundy-800);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+
+  .pkg-switch-btn:hover {
+    color: var(--color-burgundy-900);
+  }
+
+  .pkg-switch-btn.is-active {
+    background: #fff;
+    color: var(--color-burgundy-900);
+    box-shadow: 0 1px 2px rgba(74, 21, 33, 0.12);
+  }
+}
+
+@layer utilities {
+  .no-underline {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /*
+   * The header carries `hidden lg:flex` on .nav-desktop. Tailwind emits
+   * `.lg\:flex` only when the `lg:flex` variant is scanned, so keep the
+   * breakpoint rule explicit to guarantee the desktop nav is visible.
+   */
+  @media (min-width: 1024px) {
+    .nav-desktop {
+      display: flex;
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+

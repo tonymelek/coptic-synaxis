@@ -1,113 +1,97 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
-import {
-  calendarContext,
-  capitalize,
-  dayMetaFrom,
-  formatFeastName,
-  liturgicalDay,
-  liturgyGospelReadingKey,
-  liturgicalTodayYmd,
-  readingsDateLabels,
-  SERVICE_ORDER,
-} from '../lib/readings.js'
-import {
-  buildYearFeasts,
-  statusAccentClass,
-  tuneAccentClass,
-} from '../lib/yearFeasts.js'
+  import { computed, ref } from 'vue';
+  import { RouterLink, useRouter } from 'vue-router';
+  import {
+    calendarContext,
+    capitalize,
+    dayMetaFrom,
+    formatFeastName,
+    liturgicalDay,
+    liturgyGospelReadingKey,
+    liturgicalTodayYmd,
+    readingsDateLabels,
+    SERVICE_ORDER,
+  } from '../lib/readings.js';
+  import { buildYearFeasts, statusAccentClass, tuneAccentClass } from '../lib/yearFeasts.js';
 
-const router = useRouter()
-const today = new Date()
-const year = today.getFullYear()
+  const router = useRouter();
+  const today = new Date();
+  const year = today.getFullYear();
 
-const selectedYmd = ref(liturgicalTodayYmd(today))
-const pastExpanded = ref(false)
+  const selectedYmd = ref(liturgicalTodayYmd(today));
+  const pastExpanded = ref(false);
 
-const clock = computed(() => calendarContext(new Date()))
+  const clock = computed(() => calendarContext(new Date()));
 
-const day = computed(() => liturgicalDay(selectedYmd.value))
-const meta = computed(() => dayMetaFrom(day.value))
-const readingsDates = computed(() => readingsDateLabels(selectedYmd.value))
+  const day = computed(() => liturgicalDay(selectedYmd.value));
+  const meta = computed(() => dayMetaFrom(day.value));
+  const readingsDates = computed(() => readingsDateLabels(selectedYmd.value));
 
-const feastLine = computed(() => {
-  if (!meta.value) return ''
-  return [
-    formatFeastName(meta.value.feastName).toLowerCase(),
-    `${meta.value.tune} tune`,
-    meta.value.adamOrWatos,
-  ].join(' · ')
-})
+  const feastLine = computed(() => {
+    if (!meta.value) return '';
+    return [
+      formatFeastName(meta.value.feastName).toLowerCase(),
+      `${meta.value.tune} tune`,
+      meta.value.adamOrWatos,
+    ].join(' · ');
+  });
 
-const readingsByService = computed(() => {
-  const readings = meta.value?.readings ?? []
-  return SERVICE_ORDER.map((service) => ({
-    service,
-    items: readings.filter((item) => item.service === service),
-  })).filter((group) => group.items.length)
-})
+  const readingsByService = computed(() => {
+    const readings = meta.value?.readings ?? [];
+    return SERVICE_ORDER.map((service) => ({
+      service,
+      items: readings.filter((item) => item.service === service),
+    })).filter((group) => group.items.length);
+  });
 
-const yearFeasts = computed(() => buildYearFeasts(year, today))
+  const yearFeasts = computed(() => buildYearFeasts(year, today));
 
-const pastFeasts = computed(() =>
-  yearFeasts.value.filter((event) => event.status === 'past'),
-)
+  const pastFeasts = computed(() => yearFeasts.value.filter((event) => event.status === 'past'));
 
-const activeFeasts = computed(() =>
-  yearFeasts.value.filter((event) => event.status !== 'past'),
-)
+  const activeFeasts = computed(() => yearFeasts.value.filter((event) => event.status !== 'past'));
 
-const isViewingToday = computed(
-  () => selectedYmd.value === liturgicalTodayYmd(new Date()),
-)
+  const isViewingToday = computed(() => selectedYmd.value === liturgicalTodayYmd(new Date()));
 
-const showCivilAndLiturgical = computed(
-  () => isViewingToday.value && clock.value.eveningSpillActive,
-)
+  const showCivilAndLiturgical = computed(
+    () => isViewingToday.value && clock.value.eveningSpillActive
+  );
 
-function selectFeast(event) {
-  if (event.sameDay) {
-    const dayRef = liturgicalDay(event.startYmd)
-    const reading = liturgyGospelReadingKey(dayRef)
-    if (reading) {
-      router.push({
-        path: '/view',
-        query: { day: event.startYmd, reading },
-      })
-      return
+  function selectFeast(event) {
+    if (event.sameDay) {
+      const dayRef = liturgicalDay(event.startYmd);
+      const reading = liturgyGospelReadingKey(dayRef);
+      if (reading) {
+        router.push({
+          path: '/view',
+          query: { day: event.startYmd, reading },
+        });
+        return;
+      }
     }
+    selectedYmd.value = event.startYmd;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  selectedYmd.value = event.startYmd
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
 
-function resetToday() {
-  selectedYmd.value = liturgicalTodayYmd(new Date())
-}
-
-function viewerLink(item) {
-  return {
-    path: '/view',
-    query: {
-      day: selectedYmd.value,
-      reading: item.key,
-    },
+  function resetToday() {
+    selectedYmd.value = liturgicalTodayYmd(new Date());
   }
-}
 
+  function viewerLink(item) {
+    return {
+      path: '/view',
+      query: {
+        day: selectedYmd.value,
+        reading: item.key,
+      },
+    };
+  }
 </script>
 
 <template>
   <div class="flex flex-1 flex-col gap-16 sm:gap-20">
     <section class="reveal space-y-5 pt-2 text-center sm:pt-4 sm:text-start">
-      <div
-        v-if="showCivilAndLiturgical"
-        class="mx-auto max-w-xl space-y-1 sm:mx-0"
-      >
-        <p class="eyebrow">
-          Calendar now
-        </p>
+      <div v-if="showCivilAndLiturgical" class="mx-auto max-w-xl space-y-1 sm:mx-0">
+        <p class="eyebrow">Calendar now</p>
         <p class="text-base text-fg-muted">
           {{ clock.civilGregorian }}
         </p>
@@ -126,7 +110,9 @@ function viewerLink(item) {
                 : 'Readings for'
           }}
         </p>
-        <h1 class="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-gold sm:text-5xl sm:leading-[1.1]">
+        <h1
+          class="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-gold sm:text-5xl sm:leading-[1.1]"
+        >
           {{ readingsDates?.coptic }}
         </h1>
         <p class="text-base text-fg-muted">
@@ -134,21 +120,15 @@ function viewerLink(item) {
         </p>
       </div>
 
-      <p class="mx-auto max-w-xl text-base capitalize leading-relaxed text-fg-muted sm:mx-0 sm:text-lg">
+      <p
+        class="mx-auto max-w-xl text-base capitalize leading-relaxed text-fg-muted sm:mx-0 sm:text-lg"
+      >
         {{ feastLine }}
       </p>
-      <p
-        v-if="meta?.title"
-        class="text-sm italic text-fg-subtle"
-      >
+      <p v-if="meta?.title" class="text-sm italic text-fg-subtle">
         {{ meta.title }}
       </p>
-      <button
-        v-if="!isViewingToday"
-        type="button"
-        class="btn-ghost"
-        @click="resetToday"
-      >
+      <button v-if="!isViewingToday" type="button" class="btn-ghost" @click="resetToday">
         ← Return to today
       </button>
     </section>
@@ -171,14 +151,8 @@ function viewerLink(item) {
         </div>
       </div>
 
-      <div
-        v-if="readingsByService.length"
-        class="space-y-10"
-      >
-        <div
-          v-for="group in readingsByService"
-          :key="group.service"
-        >
+      <div v-if="readingsByService.length" class="space-y-10">
+        <div v-for="group in readingsByService" :key="group.service">
           <p class="eyebrow mb-1">
             {{ capitalize(group.service) }}
           </p>
@@ -199,12 +173,7 @@ function viewerLink(item) {
           </div>
         </div>
       </div>
-      <p
-        v-else
-        class="py-6 text-fg-muted"
-      >
-        No katamaros references for this day.
-      </p>
+      <p v-else class="py-6 text-fg-muted">No katamaros references for this day.</p>
     </section>
 
     <div class="rule reveal reveal-delay-2" />
@@ -255,7 +224,10 @@ function viewerLink(item) {
               <span>
                 <span class="flex flex-wrap items-baseline justify-between gap-2">
                   <span class="font-display text-lg capitalize">{{ event.label }}</span>
-                  <span class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-fg-faint">{{ event.tune }}</span>
+                  <span
+                    class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-fg-faint"
+                    >{{ event.tune }}</span
+                  >
                 </span>
                 <span class="mt-1 block text-sm text-fg-subtle">{{ event.gregLabel }}</span>
                 <span class="mt-0.5 block text-sm text-fg-faint">{{ event.copticLabel }}</span>
